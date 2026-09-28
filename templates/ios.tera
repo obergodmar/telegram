@@ -12,8 +12,8 @@ whiskers:
 {{ color | mod(opacity=0.5) | get(key="hex") }}
 {%- endmacro -%}
 
-name: Catppuccin {{ flavor.name }}
-shortname: ctp_{{ flavor.identifier }}
+name: Cattegram {{ flavor.name }}
+shortname: cattegram_{{ flavor.identifier }}
 basedOn: {{ if(cond=flavor.dark, t="night", f="classic") }}
 dark: {{ flavor.dark | as_str }}
 intro_statusBar: {{ status_bar }}

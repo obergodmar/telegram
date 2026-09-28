@@ -1,5 +1,5 @@
-name: Catppuccin Frappé
-shortname: ctp_frappe
+name: Cattegram Frappé
+shortname: cattegram_frappe
 basedOn: night
 dark: true
 intro_statusBar: white

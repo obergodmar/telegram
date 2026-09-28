@@ -18,6 +18,16 @@ def contrast(fg, bg):
 
 
 class AndroidTests(unittest.TestCase):
+    def test_embedded_wallpaper_preserves_bytes_and_overrides_color(self):
+        source = "chat_wallpaper: #000000\nchat_wallpaper_gradient_to1: #ffffff\nchat_inBubble: #313244\n"
+        wallpaper = b"\xff\xd8\xff\x00\n=image bytes\xff\xd9"
+        result = MODULE.export_file(source, wallpaper)
+        colors, embedded = result.split(b"WPS\n", 1)
+        self.assertNotIn(b"chat_wallpaper", colors)
+        self.assertIn(b"chat_inBubble=", colors)
+        self.assertEqual(embedded, wallpaper + b"\nWPE\n")
+        self.assertEqual(MODULE.export_file(source), MODULE.export(source).encode())
+
     def test_native_signed_argb(self):
         self.assertEqual(MODULE.export(
             "name: Example\ndark: true\nwhite: #ffffff\nblack: #000000\n"

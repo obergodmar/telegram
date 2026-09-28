@@ -5,8 +5,8 @@ whiskers:
     - flavor
   filename: "src/{{ flavor.identifier }}/android"
 ---
-name: Catppuccin {{ flavor.name }}
-shortname: ctp_{{ flavor.identifier }}
+name: Cattegram {{ flavor.name }}
+shortname: cattegram_{{ flavor.identifier }}
 dark: {{ flavor.dark | as_str }}
 actionBarActionModeDefault: #{{ base.hex }}
 actionBarActionModeDefaultIcon: #{{ overlay0.hex }}

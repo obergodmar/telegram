@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Convert the flat theme-editor sources to native Telegram iOS theme files."""
 
+import argparse
 import re
 from pathlib import Path
 
 
-def export(source: str) -> str:
+def export(source: str, wallpaper_slug=None) -> str:
+    if wallpaper_slug is not None and not re.fullmatch(r"[A-Za-z0-9_-]{9,}", wallpaper_slug):
+        raise ValueError("Expected a Telegram image wallpaper slug (the part after t.me/bg/)")
     tree = {}
     for line in source.splitlines():
         if not line.strip() or line.lstrip().startswith(("#", "//")):
@@ -28,6 +31,9 @@ def export(source: str) -> str:
             raise ValueError(f"Duplicate key: {key}")
         node[parts[-1]] = value
 
+    if wallpaper_slug is not None:
+        tree.setdefault("chat", {})["defaultWallpaper"] = wallpaper_slug
+
     def render(node, depth=0):
         lines = []
         for key, value in node.items():
@@ -43,10 +49,18 @@ def export(source: str) -> str:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wallpaper-slug", help="Telegram image wallpaper ID from t.me/bg/ID")
+    args = parser.parse_args()
+    if args.wallpaper_slug is not None:
+        try:
+            export("", args.wallpaper_slug)
+        except ValueError as error:
+            parser.error(str(error))
     root = Path(__file__).resolve().parents[1]
     destination = root / "dist" / "ios"
     destination.mkdir(parents=True, exist_ok=True)
     for source in sorted((root / "src").glob("*/ios")):
         output = destination / f"catppuccin-{source.parent.name}.tgios-theme"
-        output.write_text(export(source.read_text(encoding="utf-8")), encoding="utf-8")
+        output.write_text(export(source.read_text(encoding="utf-8"), args.wallpaper_slug), encoding="utf-8")
         print(output.relative_to(root))

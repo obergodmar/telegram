@@ -1,18 +1,22 @@
 <h3 align="center">
-	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/logos/exports/1544x1544_circle.png" width="100" alt="Logo"/><br/>
 	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/misc/transparent.png" height="30" width="0px"/>
-	Catppuccin for <a href="https://telegram.org">Telegram</a>
+	Cattegram for <a href="https://telegram.org">Telegram</a>
 	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/misc/transparent.png" height="30" width="0px"/>
 </h3>
 
+Cattegram is my personal take on [Catppuccin for Telegram](https://github.com/catppuccin/telegram),
+with colors, accents, and a shared wallpaper tuned to my taste across all four flavors.
+
+Follow [Cattegram on Telegram](https://t.me/cattegram) for theme updates.
+
 <p align="center">
-    <a href="https://github.com/catppuccin/telegram/stargazers"><img src="https://img.shields.io/github/stars/catppuccin/telegram?colorA=363a4f&colorB=b7bdf8&style=for-the-badge"></a>
-    <a href="https://github.com/catppuccin/telegram/issues"><img src="https://img.shields.io/github/issues/catppuccin/telegram?colorA=363a4f&colorB=f5a97f&style=for-the-badge"></a>
-    <a href="https://github.com/catppuccin/telegram/contributors"><img src="https://img.shields.io/github/contributors/catppuccin/telegram?colorA=363a4f&colorB=a6da95&style=for-the-badge"></a>
+    <a href="https://github.com/obergodmar/telegram/stargazers"><img src="https://img.shields.io/github/stars/obergodmar/telegram?colorA=363a4f&colorB=b7bdf8&style=for-the-badge"></a>
+    <a href="https://github.com/obergodmar/telegram/issues"><img src="https://img.shields.io/github/issues/obergodmar/telegram?colorA=363a4f&colorB=f5a97f&style=for-the-badge"></a>
+    <a href="https://github.com/obergodmar/telegram/contributors"><img src="https://img.shields.io/github/contributors/obergodmar/telegram?colorA=363a4f&colorB=a6da95&style=for-the-badge"></a>
 </p>
 
 <p align="center">
-  <img src="assets/res.webp"/>
+  <img src="assets/logo.png" width="320" alt="Cattegram logo"/>
 </p>
 
 ## Previews
@@ -21,19 +25,19 @@
 <summary>🖥 Desktop</summary>
 <details>
 <summary>🌻 Latte</summary>
-<img src="assets/desktop/latte.webp"/>
+<img src="assets/desktop/latte.png" alt="Cattegram Latte on Desktop"/>
 </details>
 <details>
 <summary>🪴 Frappé</summary>
-<img src="assets/desktop/frappe.webp"/>
+<img src="assets/desktop/frappe.png" alt="Cattegram Frappé on Desktop"/>
 </details>
 <details>
 <summary>🌺 Macchiato</summary>
-<img src="assets/desktop/macchiato.webp"/>
+<img src="assets/desktop/macchiato.png" alt="Cattegram Macchiato on Desktop"/>
 </details>
 <details>
 <summary>🌿 Mocha</summary>
-<img src="assets/desktop/mocha.webp"/>
+<img src="assets/desktop/mocha.png" alt="Cattegram Mocha on Desktop"/>
 </details>
 </details>
 
@@ -41,28 +45,28 @@
 <summary>📱 Mobile</summary>
 <details>
 <summary>🌻 Latte</summary>
-<img src="assets/mobile/latte.webp"/>
+<img src="assets/mobile/latte.jpg" width="360" alt="Cattegram Latte on Mobile"/>
 </details>
 <details>
 <summary>🪴 Frappé</summary>
-<img src="assets/mobile/frappe.webp"/>
+<img src="assets/mobile/frappe.jpg" width="360" alt="Cattegram Frappé on Mobile"/>
 </details>
 <details>
 <summary>🌺 Macchiato</summary>
-<img src="assets/mobile/macchiato.webp"/>
+<img src="assets/mobile/macchiato.jpg" width="360" alt="Cattegram Macchiato on Mobile"/>
 </details>
 <details>
 <summary>🌿 Mocha</summary>
-<img src="assets/mobile/mocha.webp"/>
+<img src="assets/mobile/mocha.jpg" width="360" alt="Cattegram Mocha on Mobile"/>
 </details>
 </details>
 
 ## Usage
 
-* [🌻 Latte](https://t.me/addtheme/ctp_latte)
-* [🪴 Frappé](https://t.me/addtheme/ctp_frappe)
-* [🌺 Macchiato](https://t.me/addtheme/ctp_macchiato)
-* [🌿 Mocha](https://t.me/addtheme/ctp_mocha)
+* [🌻 Latte](https://t.me/addtheme/cattegram_latte)
+* [🪴 Frappé](https://t.me/addtheme/cattegram_frappe)
+* [🌺 Macchiato](https://t.me/addtheme/cattegram_macchiato)
+* [🌿 Mocha](https://t.me/addtheme/cattegram_mocha)
 
 1. Choose your flavour from the list above
 2. Open the link with your Telegram client of choice
@@ -89,8 +93,37 @@ all clients. Export installable files with Python 3.9 or newer:
 
 Each exporter creates all four flavors from the checked-in sources; it does not
 regenerate templates. Send the desired file as a document in Telegram, open it
-with the matching client, and apply the preview. Exports do not include wallpapers
-or update the published theme links above.
+with the matching client, and apply the preview. Exports do not update the
+published theme links above. By default, exports do not include wallpapers.
+
+To embed a JPG or PNG chat background in all four Desktop themes, run:
+
+```sh
+python3 scripts/export-desktop.py --wallpaper assets/wallpaper.jpg
+```
+
+This creates `.tdesktop-theme` archives containing the colors and background
+image, without tiling. Use your own image path if needed.
+
+Android can also embed the image directly in each `.attheme` file:
+
+```sh
+python3 scripts/export-android.py --wallpaper assets/wallpaper.jpg
+```
+
+iOS themes reference a Telegram cloud wallpaper instead of embedding image bytes.
+Open the desired background in Telegram and use Share to copy its `https://t.me/bg/ID`
+link. Pass the ID (without the URL prefix or query parameters):
+
+```sh
+python3 scripts/export-ios.py --wallpaper-slug WALLPAPER_ID
+```
+
+Replace `WALLPAPER_ID` with the actual image wallpaper ID. This option supports
+photo wallpapers without blur or motion; patterned backgrounds with color and
+intensity parameters are not handled. iOS needs access to Telegram to fetch the
+image. If you only have a local image, you can apply the exported theme and then
+choose the image manually in Settings > Appearance > Chat Background.
 
 Run the exporter and contrast tests with:
 

@@ -7,8 +7,8 @@ whiskers:
 ---
 //metadata
 
-name = Catppuccin {{ flavor.name }}
-shortname = ctp_{{ flavor.identifier }}
+name = Cattegram {{ flavor.name }}
+shortname = cattegram_{{ flavor.identifier }}
 isDark = {{ if(cond=flavor.dark, t=1, f=0) }}
 tinted = 1
 

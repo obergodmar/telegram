@@ -1,5 +1,5 @@
-name: Catppuccin Latte
-shortname: ctp_latte
+name: Cattegram Latte
+shortname: cattegram_latte
 basedOn: classic
 dark: false
 intro_statusBar: black

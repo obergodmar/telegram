@@ -30,6 +30,15 @@ def parse_native(text):
 
 
 class ExportIOSTests(unittest.TestCase):
+    def test_cloud_wallpaper_overrides_default(self):
+        result = parse_native(MODULE.export(
+            "name: Example\nchat_defaultWallpaper: #181825\n", "example_wallpaper_slug"
+        ))
+        self.assertEqual(result["chat", "defaultWallpaper"], "example_wallpaper_slug")
+        for slug in ("https://t.me/bg/example", "short", "bad\nwallpaper"):
+            with self.subTest(slug=slug), self.assertRaises(ValueError):
+                MODULE.export("", slug)
+
     def test_native_color_encoding(self):
         result = parse_native(MODULE.export(
             "name: Example\nshortname: example\n"

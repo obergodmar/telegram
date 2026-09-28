@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Export editor sources as a native Telegram Desktop color scheme."""
 
+import argparse
 import re
 from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
 
 
 def parse(source):
@@ -45,10 +47,29 @@ def export(source):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wallpaper", type=Path, help="Embed a JPG or PNG chat background")
+    args = parser.parse_args()
+    wallpaper = None
+    if args.wallpaper is not None:
+        extension = args.wallpaper.suffix.lower()
+        if extension not in {".jpg", ".jpeg", ".png"}:
+            parser.error("Wallpaper must be a JPG or PNG file")
+        try:
+            wallpaper = args.wallpaper.read_bytes()
+        except OSError as error:
+            parser.error(str(error))
+        background_name = "background.png" if extension == ".png" else "background.jpg"
     root = Path(__file__).resolve().parents[1]
     destination = root / "dist/desktop"
     destination.mkdir(parents=True, exist_ok=True)
     for source in sorted((root / "src").glob("*/desktop")):
         output = destination / f"catppuccin-{source.parent.name}.tdesktop-theme"
-        output.write_text(export(source.read_text(encoding="utf-8")), encoding="utf-8")
+        colors = export(source.read_text(encoding="utf-8"))
+        if wallpaper is None:
+            output.write_text(colors, encoding="utf-8")
+        else:
+            with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
+                archive.writestr("colors.tdesktop-theme", colors)
+                archive.writestr(background_name, wallpaper)
         print(output.relative_to(root))

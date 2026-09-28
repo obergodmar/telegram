@@ -10,8 +10,8 @@ wallpapers:
   macchiato: wrjDzHXw_VADAAAAYTt1ohXDJN4
   mocha: iZumGdCBBVEBAAAAkZ7Gl0zmXZk
 ---
-name: Catppuccin {{ flavor.name }}
-shortname: ctp_{{ flavor.identifier }}
+name: Cattegram {{ flavor.name }}
+shortname: cattegram_{{ flavor.identifier }}
 dark: {{ flavor.dark | as_str }}
 wallpaper: t.me/bg/{{ wallpapers[flavor.identifier] }} // link to cloud wallpaper
 
