@@ -17,7 +17,61 @@ def contrast(fg, bg):
     return (b + 0.05) / (a + 0.05)
 
 
+def composite(color, background):
+    """Theme sources store alpha last (RGBA), before Android export."""
+    alpha = int(color[7:9], 16) / 255 if len(color) == 9 else 1
+    return "#" + "".join(f"{round(int(color[i:i + 2], 16) * alpha + int(background[i:i + 2], 16) * (1 - alpha)):02x}"
+                         for i in (1, 3, 5))
+
+
 class AndroidTests(unittest.TestCase):
+    def test_overlay_and_secondary_text_contrast(self):
+        # UndoView uses these colors for quiz explanations, undo notices and links.
+        # Test translucent surfaces over both extremes of a photo wallpaper.
+        pairs = [
+            ("undo_infoColor", "undo_background"),
+            ("undo_cancelColor", "undo_background"),
+            ("chat_secretTimerText", "chat_secretTimerBackground"),
+            ("chat_gifSaveHintText", "chat_gifSaveHintBackground"),
+            ("player_actionBarTitle", "player_actionBar"),
+            ("player_actionBarSubtitle", "player_actionBar"),
+            ("player_time", "player_background"),
+            ("chats_date", "windowBackgroundWhite"),
+            ("chats_date", "chats_pinnedOverlay"),
+            ("chat_messagePanelHint", "chat_messagePanelBackground"),
+            ("chat_recordVoiceCancel", "chat_messagePanelBackground"),
+            ("profile_status", "windowBackgroundWhite"),
+            ("emptyListPlaceholder", "windowBackgroundWhite"),
+            ("windowBackgroundWhiteHintText", "windowBackgroundWhite"),
+            ("chat_attachMediaBanText", "chat_attachMediaBanBackground"),
+            ("passport_authorizeText", "passport_authorizeBackground"),
+            ("passport_authorizeText", "passport_authorizeBackgroundSelected"),
+            ("picker_badgeText", "picker_badge"),
+            ("returnToCallText", "returnToCallBackground"),
+            ("chat_serviceText", "chat_serviceBackground"),
+            ("chat_serviceLink", "chat_serviceBackground"),
+            ("chat_unreadMessagesStartText", "chat_unreadMessagesStartBackground"),
+            ("dialogTextLink", "dialogBackground"),
+            ("windowBackgroundWhiteLinkText", "windowBackgroundWhite"),
+            ("windowBackgroundWhiteGreenText", "windowBackgroundWhite"),
+            ("windowBackgroundWhiteGreenText2", "windowBackgroundWhite"),
+            ("chat_replyPanelName", "chat_messagePanelBackground"),
+            ("chat_botSwitchToInlineText", "chat_inBubble"),
+            ("location_sendLiveLocationText", "windowBackgroundWhite"),
+        ]
+        for direction in ("in", "out"):
+            for suffix in ("ContactNameText", "FileNameText", "ReplyNameText", "SiteNameText", "PsaNameText"):
+                pairs.append((f"chat_{direction}{suffix}", f"chat_{direction}Bubble"))
+                pairs.append((f"chat_{direction}{suffix}", f"chat_{direction}BubbleSelected"))
+            for state in ("", "Selected"):
+                pairs.append((f"chat_messageLink{direction.title()}", f"chat_{direction}Bubble{state}"))
+        for source in sorted((ROOT / "src").glob("*/android")):
+            colors = dict(line.split(": ", 1) for line in source.read_text().splitlines() if line.strip())
+            for fg, bg in pairs:
+                for wallpaper in ("#000000", "#ffffff"):
+                    with self.subTest(flavor=source.parent.name, fg=fg, bg=bg, wallpaper=wallpaper):
+                        self.assertGreaterEqual(contrast(colors[fg], composite(colors[bg], wallpaper)), 4.5)
+
     def test_embedded_wallpaper_preserves_bytes_and_overrides_color(self):
         source = "chat_wallpaper: #000000\nchat_wallpaper_gradient_to1: #ffffff\nchat_inBubble: #313244\n"
         wallpaper = b"\xff\xd8\xff\x00\n=image bytes\xff\xd9"

@@ -203,7 +203,7 @@ chat_messageLinkOut: #f4dbd6
 chat_messagePanelBackground: #24273a
 chat_messagePanelCancelInlineBot: #6e738d
 chat_messagePanelCursor: #f4dbd6
-chat_messagePanelHint: #6e738d
+chat_messagePanelHint: #b8c0e0
 chat_messagePanelIcons: #a5adcb
 chat_messagePanelPressedSend: #cad3f5
 chat_messagePanelSend: #a5adcb
@@ -291,7 +291,7 @@ chat_outVoiceSeekbarSelected: #6e738d
 chat_previewDurationText: #ffffff
 chat_previewGameText: #ffffff
 chat_recordTime: #cad3f5
-chat_recordVoiceCancel: #6e738d
+chat_recordVoiceCancel: #b8c0e0
 chat_recordedVoiceBackground: #c6a0f6
 chat_recordedVoiceDot: #24273a
 chat_recordedVoicePlayPause: #24273a
@@ -309,7 +309,7 @@ chat_searchPanelText: #cad3f5
 chat_secretChatStatusText: #a5adcb
 chat_secretTimeText: #cad3f5
 chat_secretTimerBackground: #24273aCC
-chat_secretTimerText: #24273a
+chat_secretTimerText: #ffffff
 chat_selectedBackground: #18192644
 chat_sentError: #ee99a0
 chat_sentErrorIcon: #24273a
@@ -347,7 +347,7 @@ chats_archiveIcon: #cad3f5
 chats_archivePinBackground: #5b6078
 chats_archiveText: #cad3f5
 chats_attachMessage: #8aadf4
-chats_date: #5b6078
+chats_date: #b8c0e0
 chats_draft: #c6a0f6
 chats_mentionIcon: #24273a
 chats_menuBackground: #24273a
@@ -455,7 +455,7 @@ dialog_inlineProgress: #a5adcb
 dialog_inlineProgressBackground: #181926F6
 dialog_liveLocationProgress: #8aadf4
 divider: #00000000
-emptyListPlaceholder: #6e738d
+emptyListPlaceholder: #b8c0e0
 fastScrollActive: #8aadf4
 fastScrollInactive: #6e738d
 fastScrollText: #24273a
@@ -505,16 +505,16 @@ musicPicker_checkbox: #29B6F7
 musicPicker_checkboxCheck: #24273a
 passport_authorizeBackground: #45ABEF
 passport_authorizeBackgroundSelected: #409DDB
-passport_authorizeText: #24273a
+passport_authorizeText: #181926
 picker_badge: #29B6F7
-picker_badgeText: #24273a
+picker_badgeText: #181926
 picker_disabledButton: #999999
 picker_enabledButton: #19A7E8
 player_actionBar: #24273a
 player_actionBarItems: #8A8A8A
 player_actionBarSelector: #0000000F
-player_actionBarSubtitle: #8A8A8A
-player_actionBarTitle: #2F3438
+player_actionBarSubtitle: #b8c0e0
+player_actionBarTitle: #cad3f5
 player_actionBarTop: #00000099
 player_background: #24273a
 player_button: #333333
@@ -523,12 +523,12 @@ player_placeholder: #A8A8A8
 player_placeholderBackground: #F0F0F0
 player_progress: #4B9FE3
 player_progressBackground: #E9EFF5
-player_time: #8C9296
+player_time: #b8c0e0
 profile_actionBackground: #cad3f5
 profile_actionIcon: #24273a
 profile_actionPressedBackground: #cad3f5
 profile_creatorIcon: #8aadf4
-profile_status: #6e738d
+profile_status: #b8c0e0
 profile_title: #cad3f5
 profile_verifiedBackground: #8aadf4
 profile_verifiedCheck: #24273a
@@ -536,7 +536,7 @@ progressCircle: #527DA3
 radioBackground: #B3B3B3
 radioBackgroundChecked: #b7bdf8
 returnToCallBackground: #44A1E3
-returnToCallText: #24273a
+returnToCallText: #11111b
 sessions_devicesImage: #969696
 sharedMedia_actionMode: #4687B3
 sharedMedia_linkPlaceholder: #363a4f
@@ -557,7 +557,7 @@ switchTrackBlueThumbChecked: #24273a
 switchTrackChecked: #b7bdf8
 undo_background: #272F38EA
 undo_cancelColor: #85CAFF
-undo_infoColor: #24273a
+undo_infoColor: #ffffff
 windowBackgroundCheckText: #24273a
 windowBackgroundChecked: #8aadf4
 windowBackgroundGray: #1e2030
@@ -587,7 +587,7 @@ windowBackgroundWhiteGrayText8: #a5adcb
 windowBackgroundWhiteGrayText: #a5adcb
 windowBackgroundWhiteGreenText2: #b7bdf8
 windowBackgroundWhiteGreenText: #b7bdf8
-windowBackgroundWhiteHintText: #98A0A7
+windowBackgroundWhiteHintText: #b8c0e0
 windowBackgroundWhiteInputField: #F2F4F5
 windowBackgroundWhiteInputFieldActivated: #8aadf4
 windowBackgroundWhiteLinkSelection: #f4dbd633

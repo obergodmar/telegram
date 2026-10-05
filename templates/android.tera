@@ -80,7 +80,7 @@ chat_attachGalleryIcon: #{{ base.hex }}
 chat_attachLocationBackground: #{{ lavender.hex }}
 chat_attachLocationIcon: #{{ base.hex }}
 chat_attachMediaBanBackground: #{{ overlay2.hex }}
-chat_attachMediaBanText: #{{ base.hex }}
+chat_attachMediaBanText: #{{ if(cond=flavor.dark, t=base.hex, f="11111b") }}
 chat_attachPermissionImage: #{{ base.hex }}
 chat_attachPermissionMark: #{{ red.hex }}
 chat_attachPermissionText: #{{ subtext0.hex }}
@@ -93,7 +93,7 @@ chat_botKeyboardButtonBackground: #{{ mauve.hex }}
 chat_botKeyboardButtonBackgroundPressed: #{{ pink.hex }}
 chat_botKeyboardButtonText: #{{ base.hex }}
 chat_botProgress: #{{ base.hex }}
-chat_botSwitchToInlineText: #{{ rosewater.hex }}
+chat_botSwitchToInlineText: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 chat_emojiBottomPanelIcon: #{{ overlay2.hex }}
 chat_emojiPanelBackground: #{{ crust.hex }}
 chat_emojiPanelBackspace: #{{ overlay2.hex }}
@@ -139,7 +139,7 @@ chat_inBubbleSelected: #{{ surface0.hex }}
 chat_inBubbleShadow: #00000000
 chat_inContactBackground: #{{ lavender.hex }}
 chat_inContactIcon: #{{ base.hex }}
-chat_inContactNameText: #{{ lavender.hex }}
+chat_inContactNameText: #{{ if(cond=flavor.dark, t=lavender.hex, f="7028c4") }}
 chat_inContactPhoneSelectedText: #{{ text.hex }}
 chat_inContactPhoneText: #{{ subtext0.hex }}
 chat_inDownCall: #{{ lavender.hex }}
@@ -148,7 +148,7 @@ chat_inFileBackgroundSelected: #{{ teal.hex }}
 chat_inFileIcon: #{{ base.hex }}
 chat_inFileInfoSelectedText: #{{ text.hex }}
 chat_inFileInfoText: #{{ subtext0.hex }}
-chat_inFileNameText: #{{ rosewater.hex }}
+chat_inFileNameText: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 chat_inFileProgress: #{{ subtext0.hex }}
 chat_inFileProgressSelected: #{{ subtext0.hex }}
 chat_inFileSelectedIcon: #{{ base.hex }}
@@ -174,10 +174,10 @@ chat_inReplyLine: #{{ rosewater.hex }}
 chat_inReplyMediaMessageSelectedText: #{{ subtext0.hex }}
 chat_inReplyMediaMessageText: #{{ subtext0.hex }}
 chat_inReplyMessageText: #{{ subtext0.hex }}
-chat_inReplyNameText: #{{ rosewater.hex }}
+chat_inReplyNameText: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 chat_inSentClock: #{{ overlay0.hex }}
 chat_inSentClockSelected: #{{ overlay0.hex }}
-chat_inSiteNameText: #{{ rosewater.hex }}
+chat_inSiteNameText: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 chat_inTimeSelectedText: #{{ text.hex }}
 chat_inTimeText: #{{ subtext1.hex }}
 chat_inUpCall: #{{ red.hex }}
@@ -205,12 +205,12 @@ chat_mediaSentClock: #ffffff
 chat_mediaTimeBackground: #00000066
 chat_mediaTimeText: #ffffff
 chat_mediaViews: #ffffff
-chat_messageLinkIn: #{{ rosewater.hex }}
-chat_messageLinkOut: #{{ rosewater.hex }}
+chat_messageLinkIn: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
+chat_messageLinkOut: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 chat_messagePanelBackground: #{{ base.hex }}
 chat_messagePanelCancelInlineBot: #{{ overlay0.hex }}
 chat_messagePanelCursor: #{{ rosewater.hex }}
-chat_messagePanelHint: #{{ overlay0.hex }}
+chat_messagePanelHint: #{{ subtext1.hex }}
 chat_messagePanelIcons: #{{ subtext0.hex }}
 chat_messagePanelPressedSend: #{{ text.hex }}
 chat_messagePanelSend: #{{ subtext0.hex }}
@@ -242,7 +242,7 @@ chat_outBubbleSelected: #{{ surface0.hex }}
 chat_outBubbleShadow: #00000000
 chat_outContactBackground: #{{ lavender.hex }}
 chat_outContactIcon: #{{ base.hex }}
-chat_outContactNameText: #{{ lavender.hex }}
+chat_outContactNameText: #{{ if(cond=flavor.dark, t=lavender.hex, f="7028c4") }}
 chat_outContactPhoneSelectedText: #{{ text.hex }}
 chat_outContactPhoneText: #{{ subtext0.hex }}
 chat_outFileBackground: #{{ teal.hex }}
@@ -250,7 +250,7 @@ chat_outFileBackgroundSelected: #{{ teal.hex }}
 chat_outFileIcon: #{{ base.hex }}
 chat_outFileInfoSelectedText: #{{ text.hex }}
 chat_outFileInfoText: #{{ subtext0.hex }}
-chat_outFileNameText: #{{ rosewater.hex }}
+chat_outFileNameText: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 chat_outFileProgress: #{{ subtext0.hex }}
 chat_outFileProgressSelected: #{{ subtext0.hex }}
 chat_outFileSelectedIcon: #{{ base.hex }}
@@ -276,14 +276,14 @@ chat_outReplyLine: #{{ rosewater.hex }}
 chat_outReplyMediaMessageSelectedText: #{{ subtext0.hex }}
 chat_outReplyMediaMessageText: #{{ subtext0.hex }}
 chat_outReplyMessageText: #{{ subtext0.hex }}
-chat_outReplyNameText: #{{ rosewater.hex }}
+chat_outReplyNameText: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 chat_outSentCheck: #{{ overlay0.hex }}
 chat_outSentCheckRead: #{{ overlay0.hex }}
 chat_outSentCheckReadSelected: #{{ rosewater.hex }}
 chat_outSentCheckSelected: #{{ rosewater.hex }}
 chat_outSentClock: #{{ overlay0.hex }}
 chat_outSentClockSelected: #{{ overlay0.hex }}
-chat_outSiteNameText: #{{ rosewater.hex }}
+chat_outSiteNameText: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 chat_outTimeSelectedText: #{{ text.hex }}
 chat_outTimeText: #{{ subtext1.hex }}
 chat_outUpCall: #{{ lavender.hex }}
@@ -298,7 +298,7 @@ chat_outVoiceSeekbarSelected: #{{ overlay0.hex }}
 chat_previewDurationText: #ffffff
 chat_previewGameText: #ffffff
 chat_recordTime: #{{ text.hex }}
-chat_recordVoiceCancel: #{{ overlay0.hex }}
+chat_recordVoiceCancel: #{{ subtext1.hex }}
 chat_recordedVoiceBackground: #{{ mauve.hex }}
 chat_recordedVoiceDot: #{{ base.hex }}
 chat_recordedVoicePlayPause: #{{ base.hex }}
@@ -309,20 +309,20 @@ chat_replyPanelClose: #{{ overlay0.hex }}
 chat_replyPanelIcons: #{{ rosewater.hex }}
 chat_replyPanelLine: #{{ rosewater.hex }}
 chat_replyPanelMessage: #{{ text.hex }}
-chat_replyPanelName: #{{ rosewater.hex }}
+chat_replyPanelName: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 chat_reportSpam: #{{ maroon.hex }}
 chat_searchPanelIcons: #{{ overlay0.hex }}
 chat_searchPanelText: #{{ text.hex }}
 chat_secretChatStatusText: #{{ subtext0.hex }}
 chat_secretTimeText: #{{ text.hex }}
 chat_secretTimerBackground: #{{ base.hex }}CC
-chat_secretTimerText: #{{ base.hex }}
+chat_secretTimerText: #{{ if(cond=flavor.dark, t="ffffff", f="11111b") }}
 chat_selectedBackground: #{{ crust.hex }}44
 chat_sentError: #{{ maroon.hex }}
 chat_sentErrorIcon: #{{ base.hex }}
 chat_serviceIcon: #{{ base.hex }}
-chat_serviceLink: #{{ base.hex }}
-chat_serviceText: #{{ base.hex }}
+chat_serviceLink: #{{ if(cond=flavor.dark, t=base.hex, f="11111b") }}
+chat_serviceText: #{{ if(cond=flavor.dark, t=base.hex, f="11111b") }}
 chat_serviceBackground: #{{ lavender.hex }}
 chat_shareBackground: #{{ overlay0.hex }}66
 chat_shareBackgroundSelected: #{{ overlay0.hex }}99
@@ -341,7 +341,7 @@ chat_topPanelMessage: #{{ subtext0.hex }}
 chat_topPanelTitle: #{{ subtext0.hex }}
 chat_unreadMessagesStartArrowIcon: #{{ base.hex }}
 chat_unreadMessagesStartBackground: #{{ mauve.hex }}
-chat_unreadMessagesStartText: #{{ base.hex }}
+chat_unreadMessagesStartText: #{{ if(cond=flavor.dark, t=base.hex, f="ffffff") }}
 chats_actionBackground: #{{ lavender.hex }}
 chats_actionIcon: #{{ base.hex }}
 chats_actionMessage: #{{ subtext0.hex }}
@@ -354,7 +354,7 @@ chats_archiveIcon: #{{ text.hex }}
 chats_archivePinBackground: #{{ surface2.hex }}
 chats_archiveText: #{{ text.hex }}
 chats_attachMessage: #{{ blue.hex }}
-chats_date: #{{ surface2.hex }}
+chats_date: #{{ subtext1.hex }}
 chats_draft: #{{ mauve.hex }}
 chats_mentionIcon: #{{ base.hex }}
 chats_menuBackground: #{{ base.hex }}
@@ -454,7 +454,7 @@ dialogTextGray3: #{{ subtext1.hex }}
 dialogTextGray4: #{{ subtext0.hex }}
 dialogTextGray: #{{ subtext0.hex }}
 dialogTextHint: #{{ subtext0.hex }}
-dialogTextLink: #{{ rosewater.hex }}
+dialogTextLink: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 dialogTextRed2: #{{ maroon.hex }}
 dialogTextRed: #{{ maroon.hex }}
 dialogTopBackground: #{{ blue.hex }}
@@ -462,7 +462,7 @@ dialog_inlineProgress: #{{ subtext0.hex }}
 dialog_inlineProgressBackground: #{{ crust.hex }}F6
 dialog_liveLocationProgress: #{{ blue.hex }}
 divider: #00000000
-emptyListPlaceholder: #{{ overlay0.hex }}
+emptyListPlaceholder: #{{ subtext1.hex }}
 fastScrollActive: #{{ blue.hex }}
 fastScrollInactive: #{{ overlay0.hex }}
 fastScrollText: #{{ base.hex }}
@@ -512,16 +512,16 @@ musicPicker_checkbox: #29B6F7
 musicPicker_checkboxCheck: #{{ base.hex }}
 passport_authorizeBackground: #45ABEF
 passport_authorizeBackgroundSelected: #409DDB
-passport_authorizeText: #{{ base.hex }}
+passport_authorizeText: #{{ if(cond=flavor.dark, t=crust.hex, f="11111b") }}
 picker_badge: #29B6F7
-picker_badgeText: #{{ base.hex }}
+picker_badgeText: #{{ if(cond=flavor.dark, t=crust.hex, f="11111b") }}
 picker_disabledButton: #999999
 picker_enabledButton: #19A7E8
 player_actionBar: #{{ base.hex }}
 player_actionBarItems: #8A8A8A
 player_actionBarSelector: #0000000F
-player_actionBarSubtitle: #8A8A8A
-player_actionBarTitle: #2F3438
+player_actionBarSubtitle: #{{ subtext1.hex }}
+player_actionBarTitle: #{{ text.hex }}
 player_actionBarTop: #00000099
 player_background: #{{ base.hex }}
 player_button: #333333
@@ -530,12 +530,12 @@ player_placeholder: #A8A8A8
 player_placeholderBackground: #F0F0F0
 player_progress: #4B9FE3
 player_progressBackground: #E9EFF5
-player_time: #8C9296
+player_time: #{{ subtext1.hex }}
 profile_actionBackground: #{{ text.hex }}
 profile_actionIcon: #{{ base.hex }}
 profile_actionPressedBackground: #{{ text.hex }}
 profile_creatorIcon: #{{ blue.hex }}
-profile_status: #{{ overlay0.hex }}
+profile_status: #{{ subtext1.hex }}
 profile_title: #{{ text.hex }}
 profile_verifiedBackground: #{{ blue.hex }}
 profile_verifiedCheck: #{{ base.hex }}
@@ -543,7 +543,7 @@ progressCircle: #527DA3
 radioBackground: #B3B3B3
 radioBackgroundChecked: #{{ lavender.hex }}
 returnToCallBackground: #44A1E3
-returnToCallText: #{{ base.hex }}
+returnToCallText: #11111b
 sessions_devicesImage: #969696
 sharedMedia_actionMode: #4687B3
 sharedMedia_linkPlaceholder: #{{ surface0.hex }}
@@ -564,7 +564,7 @@ switchTrackBlueThumbChecked: #{{ base.hex }}
 switchTrackChecked: #{{ lavender.hex }}
 undo_background: #272F38EA
 undo_cancelColor: #85CAFF
-undo_infoColor: #{{ base.hex }}
+undo_infoColor: #ffffff
 windowBackgroundCheckText: #{{ base.hex }}
 windowBackgroundChecked: #{{ blue.hex }}
 windowBackgroundGray: #{{ mantle.hex }}
@@ -592,13 +592,13 @@ windowBackgroundWhiteGrayText6: #{{ subtext0.hex }}
 windowBackgroundWhiteGrayText7: #{{ subtext0.hex }}
 windowBackgroundWhiteGrayText8: #{{ subtext0.hex }}
 windowBackgroundWhiteGrayText: #{{ subtext0.hex }}
-windowBackgroundWhiteGreenText2: #{{ lavender.hex }}
-windowBackgroundWhiteGreenText: #{{ lavender.hex }}
-windowBackgroundWhiteHintText: #98A0A7
+windowBackgroundWhiteGreenText2: #{{ if(cond=flavor.dark, t=lavender.hex, f="7028c4") }}
+windowBackgroundWhiteGreenText: #{{ if(cond=flavor.dark, t=lavender.hex, f="7028c4") }}
+windowBackgroundWhiteHintText: #{{ subtext1.hex }}
 windowBackgroundWhiteInputField: #F2F4F5
 windowBackgroundWhiteInputFieldActivated: #{{ blue.hex }}
 windowBackgroundWhiteLinkSelection: #{{ rosewater.hex }}33
-windowBackgroundWhiteLinkText: #{{ rosewater.hex }}
+windowBackgroundWhiteLinkText: #{{ if(cond=flavor.dark, t=rosewater.hex, f="7028c4") }}
 windowBackgroundWhiteRedText2: #{{ maroon.hex }}
 windowBackgroundWhiteRedText3: #{{ maroon.hex }}
 windowBackgroundWhiteRedText4: #{{ maroon.hex }}
@@ -642,12 +642,12 @@ chat_msgIvButtonDefaultInlineOutText: #{{ text.hex }}
 avatar_background2Green: #{{ lavender.hex }}
 chat_inPollCorrectAnswer: #{{ lavender.hex }}
 chat_outPollCorrectAnswer: #{{ lavender.hex }}
-chat_inPsaNameText: #{{ lavender.hex }}
-chat_outPsaNameText: #{{ lavender.hex }}
+chat_inPsaNameText: #{{ if(cond=flavor.dark, t=lavender.hex, f="7028c4") }}
+chat_outPsaNameText: #{{ if(cond=flavor.dark, t=lavender.hex, f="7028c4") }}
 chat_outReplyLine2: #{{ lavender.hex }}
 chat_outQuote: #{{ lavender.hex }}
 chat_tagAdmin: #{{ lavender.hex }}
-location_sendLiveLocationText: #{{ lavender.hex }}
+location_sendLiveLocationText: #{{ if(cond=flavor.dark, t=lavender.hex, f="7028c4") }}
 chat_outTextSelectionHighlight: #{{ lavender.hex }}2E
 chat_outBubbleLocationPlaceholder: #{{ lavender.hex }}1e
 chat_msgIvButtonSuccessInText: #{{ lavender.hex }}
