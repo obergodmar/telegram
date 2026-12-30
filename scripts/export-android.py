@@ -34,8 +34,9 @@ def export_file(source, wallpaper=None):
     if wallpaper is None:
         return colors.encode("utf-8")
     # Solid/gradient wallpaper colors take precedence over the embedded image.
-    colors = "".join(line + "\n" for line in colors.splitlines()
-                     if not line.split("=", 1)[0].startswith("chat_wallpaper"))
+    colors = "".join(
+        line + "\n" for line in colors.splitlines() if not line.split("=", 1)[0].startswith("chat_wallpaper")
+    )
     return colors.encode("utf-8") + b"WPS\n" + wallpaper + b"\nWPE\n"
 
 

@@ -1,2 +1,7 @@
 /dist/
 __pycache__/
+/.devenv/
+/.direnv/
+/devenv.local.nix
+/devenv.local.yaml
+/.ruff_cache/

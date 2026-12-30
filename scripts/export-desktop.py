@@ -4,7 +4,7 @@
 import argparse
 import re
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile
 
 
 def parse(source):
@@ -42,8 +42,7 @@ def parse(source):
 
 def export(source):
     # Explicit colors avoid native alias ordering and preserve RGBA unchanged.
-    return "".join(f"{key}: {value};\n" for key, value in parse(source).items()
-                   if not key.startswith("ctp"))
+    return "".join(f"{key}: {value};\n" for key, value in parse(source).items() if not key.startswith("ctp"))
 
 
 if __name__ == "__main__":

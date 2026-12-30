@@ -10,9 +10,12 @@ SPEC.loader.exec_module(MODULE)
 
 def contrast(fg, bg):
     def luminance(rgb):
-        values = [int(rgb[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-        return sum(w * (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
-                   for w, v in zip((0.2126, 0.7152, 0.0722), values))
+        values = [int(rgb[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        return sum(
+            w * (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4)
+            for w, v in zip((0.2126, 0.7152, 0.0722), values)
+        )
+
     a, b = sorted((luminance(fg), luminance(bg)))
     return (b + 0.05) / (a + 0.05)
 
@@ -20,8 +23,10 @@ def contrast(fg, bg):
 def composite(color, background):
     """Theme sources store alpha last (RGBA), before Android export."""
     alpha = int(color[7:9], 16) / 255 if len(color) == 9 else 1
-    return "#" + "".join(f"{round(int(color[i:i + 2], 16) * alpha + int(background[i:i + 2], 16) * (1 - alpha)):02x}"
-                         for i in (1, 3, 5))
+    return "#" + "".join(
+        f"{round(int(color[i : i + 2], 16) * alpha + int(background[i : i + 2], 16) * (1 - alpha)):02x}"
+        for i in (1, 3, 5)
+    )
 
 
 class AndroidTests(unittest.TestCase):
@@ -83,10 +88,13 @@ class AndroidTests(unittest.TestCase):
         self.assertEqual(MODULE.export_file(source), MODULE.export(source).encode())
 
     def test_native_signed_argb(self):
-        self.assertEqual(MODULE.export(
-            "name: Example\ndark: true\nwhite: #ffffff\nblack: #000000\n"
-            "scrim: #00000066\nclear: #00000000\nred: #ff000080\n"
-        ), "white=-1\nblack=-16777216\nscrim=1711276032\nclear=0\nred=-2130771968\n")
+        self.assertEqual(
+            MODULE.export(
+                "name: Example\ndark: true\nwhite: #ffffff\nblack: #000000\n"
+                "scrim: #00000066\nclear: #00000000\nred: #ff000080\n"
+            ),
+            "white=-1\nblack=-16777216\nscrim=1711276032\nclear=0\nred=-2130771968\n",
+        )
 
     def test_invalid_color_and_duplicate_rejected(self):
         for source in ("dialogTextBlue: #2F81e66f5CC9", "a: #ffffff\na: #000000"):

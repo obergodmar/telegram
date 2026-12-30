@@ -2,7 +2,6 @@ import importlib.util
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("export_ios", ROOT / "scripts/export-ios.py")
 MODULE = importlib.util.module_from_spec(SPEC)
@@ -31,27 +30,32 @@ def parse_native(text):
 
 class ExportIOSTests(unittest.TestCase):
     def test_cloud_wallpaper_overrides_default(self):
-        result = parse_native(MODULE.export(
-            "name: Example\nchat_defaultWallpaper: #181825\n", "example_wallpaper_slug"
-        ))
+        result = parse_native(
+            MODULE.export("name: Example\nchat_defaultWallpaper: #181825\n", "example_wallpaper_slug")
+        )
         self.assertEqual(result["chat", "defaultWallpaper"], "example_wallpaper_slug")
         for slug in ("https://t.me/bg/example", "short", "bad\nwallpaper"):
             with self.subTest(slug=slug), self.assertRaises(ValueError):
                 MODULE.export("", slug)
 
     def test_native_color_encoding(self):
-        result = parse_native(MODULE.export(
-            "name: Example\nshortname: example\n"
-            "root_navBar_primaryText: #cad3f5\n"
-            "chat_inputPanel_inputPlaceholder_v2: #cad3f566\n"
-            "chat_message_outgoing_bubble_withWp_stroke: clear\n"
-        ))
-        self.assertEqual(result, {
-            ("name",): "Example",
-            ("root", "navBar", "primaryText"): "cad3f5",
-            ("chat", "inputPanel", "inputPlaceholder_v2"): "66cad3f5",
-            ("chat", "message", "outgoing", "bubble", "withWp", "stroke"): "clear",
-        })
+        result = parse_native(
+            MODULE.export(
+                "name: Example\nshortname: example\n"
+                "root_navBar_primaryText: #cad3f5\n"
+                "chat_inputPanel_inputPlaceholder_v2: #cad3f566\n"
+                "chat_message_outgoing_bubble_withWp_stroke: clear\n"
+            )
+        )
+        self.assertEqual(
+            result,
+            {
+                ("name",): "Example",
+                ("root", "navBar", "primaryText"): "cad3f5",
+                ("chat", "inputPanel", "inputPlaceholder_v2"): "66cad3f5",
+                ("chat", "message", "outgoing", "bubble", "withWp", "stroke"): "clear",
+            },
+        )
 
     def test_all_flavors_preserve_colors_and_current_input_keys(self):
         palettes = {
@@ -68,8 +72,7 @@ class ExportIOSTests(unittest.TestCase):
                 self.assertEqual(result["root", "keyboard"], appearance)
                 self.assertEqual(result["actionSheet", "bgType"], appearance)
                 self.assertEqual(result["notification", "expanded", "bgType"], appearance)
-                source = dict(line.split(": ", 1) for line in
-                              (ROOT / "src" / flavor / "ios").read_text().splitlines())
+                source = dict(line.split(": ", 1) for line in (ROOT / "src" / flavor / "ios").read_text().splitlines())
                 self.assertEqual(len(result), len(source) - 1)
                 for path, value in result.items():
                     expected = source["_".join(path)]

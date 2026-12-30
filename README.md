@@ -75,8 +75,51 @@ Follow [Cattegram on Telegram](https://t.me/cattegram) for theme updates.
 
 ## Development
 
+### Development environment
+
+Install Nix, [devenv](https://devenv.sh/getting-started/), and
+[direnv with its shell hook](https://direnv.net/docs/hook.html), then run:
+
+```sh
+direnv allow
+cattegram-build
+```
+
+The environment supplies Whiskers, Python 3, and Just. `devenv.lock` pins the
+Nix inputs; keep it in version control. Shell entry does not build themes.
+Without direnv, use `devenv shell -- cattegram-build`.
+
+| Command | Result (Latte, Frappé, Macchiato, and Mocha) |
+| --- | --- |
+| `cattegram-build` | Regenerate all clients and export the supported formats |
+| `cattegram-build-android` | Regenerate sources and write `dist/android/*.attheme` |
+| `cattegram-build-ios` | Regenerate sources and write `dist/ios/*.tgios-theme` |
+| `cattegram-build-desktop` | Regenerate sources and write `dist/desktop/*.tdesktop-theme` |
+| `cattegram-build-macos` | Regenerate `src/*/macos`; no separate exporter is available |
+| `cattegram-test` | Run exporter and contrast tests |
+
+The per-client build commands pass their arguments to the exporter, for example:
+
+```sh
+cattegram-build-android --wallpaper assets/wallpaper.jpg
+cattegram-build-desktop --wallpaper assets/wallpaper.jpg
+cattegram-build-ios --wallpaper-slug WALLPAPER_ID
+```
+
+Use `cattegram-generate-<client>` to regenerate sources only (arguments go to
+Whiskers), or `cattegram-export-<client>` to export existing sources only
+(Android, iOS, and Desktop). `cattegram-build-macos` accepts Whiskers arguments.
+Relative paths in these commands are resolved from the repository root.
+`cattegram-check` checks formatting, lint, exporter/contrast tests, and whether
+generated sources match the templates. `devenv test` runs this same gate.
+Use `cattegram-format` and `cattegram-lint-fix` to apply formatting and safe lint
+fixes explicitly. Ruff owns Python formatting, nixfmt owns Nix, shfmt owns shell,
+and yamlfmt owns YAML. No static Python type checker is configured.
+
+### Manual commands
+
 Edit the files in `templates/` and regenerate `src/` with
-[Whiskers](https://github.com/catppuccin/whiskers) 2.3.0:
+[Whiskers](https://github.com/catppuccin/whiskers) (the templates declare version 2.3.0):
 
 ```sh
 whiskers templates/ios.tera
